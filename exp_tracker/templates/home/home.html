@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Login</title>
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #5148d9;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.22), transparent 28%),
+                radial-gradient(circle at 90% 82%, rgba(255, 255, 255, 0.16), transparent 30%),
+                linear-gradient(135deg, #3f37c9 0%, #6c63ff 48%, #8b5cf6 100%);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            z-index: 0;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            right: -80px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        body::after {
+            width: 260px;
+            height: 260px;
+            left: -100px;
+            bottom: -80px;
+            background: rgba(31, 41, 55, 0.12);
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+            align-items: center;
+            gap: 70px;
+            width: min(1120px, calc(100% - 48px));
+            margin: auto;
+            padding: 50px 0;
+        }
+
+        .intro {
+            color: var(--white);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 54px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(10px);
+            font-size: 24px;
+        }
+
+        .intro h1 {
+            max-width: 610px;
+            margin-bottom: 22px;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+        }
+
+        .intro p {
+            max-width: 560px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .feature {
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.11);
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+        }
+
+        .login-card {
+            width: 100%;
+            padding: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 28px 70px rgba(31, 24, 115, 0.28);
+            backdrop-filter: blur(18px);
+        }
+
+        .login-card h2 {
+            margin-bottom: 8px;
+            font-size: 32px;
+            letter-spacing: -0.6px;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #d8dbe5;
+            border-radius: 13px;
+            outline: none;
+            background: #f9fafb;
+            color: var(--text);
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 4px 0 24px;
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+        }
+
+        .remember input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 12px 26px rgba(108, 99, 255, 0.28);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(108, 99, 255, 0.36);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .signup-text {
+            margin-top: 26px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .page {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                width: min(560px, calc(100% - 32px));
+                padding: 36px 0;
+            }
+
+            .brand {
+                margin-bottom: 34px;
+            }
+
+            .intro h1 {
+                font-size: clamp(38px, 11vw, 56px);
+            }
+
+            .intro p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page {
+                width: calc(100% - 24px);
+            }
+
+            .login-card {
+                padding: 28px 22px;
+                border-radius: 22px;
+            }
+
+            .login-card h2 {
+                font-size: 27px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="intro">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">₹</span>
+                <span>Expense Tracker</span>
+            </div>
+
+            <h1>Take control of your money.</h1>
+            <p>
+                Track your daily expenses, understand your spending habits,
+                and build a healthier financial future—all in one simple place.
+            </p>
+
+            <div class="features" aria-label="Application features">
+                <span class="feature">✓ Easy tracking</span>
+                <span class="feature">✓ Clear reports</span>
+                <span class="feature">✓ Secure login</span>
+            </div>
+        </section>
+
+        <section class="login-card" aria-labelledby="login-title">
+            <h2 id="login-title">Welcome back</h2>
+            <p class="subtitle">Sign in to continue managing your expenses.</p>
+
+            <form method="post" action="">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label class="remember" for="remember">
+                        <input type="checkbox" id="remember" name="remember">
+                        Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit">Sign in</button>
+            </form>
+
+            <p class="signup-text">
+                New to Expense Tracker? <a href="#">Create an account</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
